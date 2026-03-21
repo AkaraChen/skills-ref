@@ -241,7 +241,7 @@ Body
 	);
 }
 
-// --- Non-string frontmatter rejection (ported from skill-matching.test.ts) ---
+// --- Non-string frontmatter rejection ---
 
 #[test]
 fn test_numeric_name_rejected() {
