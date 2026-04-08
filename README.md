@@ -4,7 +4,7 @@ A Rust reference library for Agent Skills - parsing and validating SKILL.md file
 
 ## Overview
 
-This crate is a Rust port/fork of the Python [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref) library from the [agentskills](https://github.com/agentskills/agentskills) specification.
+This library implements the [Agent Skills specification](https://github.com/agentskills/agentskills), which defines the SKILL.md format for packaging and distributing agent instructions.
 
 It provides functionality to:
 
@@ -18,7 +18,7 @@ Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-skills-ref = { path = "../crates/skills-ref" }
+skills-ref = "0.1.0"
 ```
 
 ## Usage
@@ -50,13 +50,13 @@ The crate also provides a CLI tool:
 
 ```bash
 # Validate a skill directory
-cargo run -p skills-ref -- validate /path/to/skill
+cargo run -- validate /path/to/skill
 
 # Read skill properties as JSON
-cargo run -p skills-ref -- read-properties /path/to/skill
+cargo run -- read-properties /path/to/skill
 
 # Generate XML prompt for one or more skills
-cargo run -p skills-ref -- to-prompt /path/to/skill1 /path/to/skill2
+cargo run -- to-prompt /path/to/skill1 /path/to/skill2
 ```
 
 ## SKILL.md Format
@@ -70,9 +70,6 @@ description: What this skill does and when to use it
 license: MIT
 compatibility: Requires Python 3.11+
 allowed-tools: Bash(git:*) Bash(jq:*)
-metadata:
-  author: Your Name
-  version: "1.0"
 ---
 
 # Skill Documentation
@@ -87,7 +84,6 @@ Detailed instructions here...
 - `license` (optional): License identifier.
 - `compatibility` (optional): Max 500 characters.
 - `allowed-tools` (optional): Tool patterns the skill requires.
-- `metadata` (optional): Key-value pairs for custom properties.
 
 Names support i18n (Unicode letters) and are NFKC normalized.
 
